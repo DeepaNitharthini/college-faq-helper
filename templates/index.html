@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Buddy - College FAQ Helper</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">🎓 Campus Buddy</div>
+    <span class="tag">YOUR SMART COLLEGE FRIEND 💙</span>
+</header>
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span class="welcome">✨ WELCOME STUDENTS</span>
+
+        <h1>
+            Your College Life,<br>
+            <span>Made Easier!</span>
+        </h1>
+
+        <p>
+            Have questions about your college?
+            Don't worry! Campus Buddy is here to help you.
+            Ask anything and get instant answers!
+        </p>
+
+        <a href="#ask" class="explore">
+            💬 Ask Your Question
+        </a>
+
+        <div class="features">
+            <span>📚 Easy Learning</span>
+            <span>💡 Quick Help</span>
+            <span>🎯 Student Friendly</span>
+        </div>
+
+    </div>
+
+    <div class="student-art">
+
+        <div class="art-circle"></div>
+
+        <div class="student">👩🏻‍🎓</div>
+
+        <div class="book book1">📚</div>
+        <div class="book book2">💻</div>
+        <div class="book book3">✨</div>
+
+    </div>
+
+</section>
+
+
+<section class="ask-section" id="ask">
+
+    <div class="section-icon">🤖</div>
+
+    <h2>Ask Campus Buddy!</h2>
+
+    <p>Your questions matter. Let's find the answers together.</p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="question"
+            placeholder="🔍 Ask about college, exams, library..."
+            value="{{ question }}"
+            required
+        >
+
+        <button type="submit">
+            🚀 Ask Now
+        </button>
+
+    </form>
+
+
+    {% if question %}
+
+    <div class="reply">
+
+        <h3>💙 Your Question</h3>
+
+        <p>{{ question }}</p>
+
+        <hr>
+
+        <h3>🤖 Campus Buddy Answer</h3>
+
+        <p>{{ answer }}</p>
+
+        <small>✨ Happy Learning!</small>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<section class="quick-questions">
+
+    <h2>💡 Popular Student Questions</h2>
+
+    <div class="question-cards">
+
+        <div class="question-card">📚 Library Timings</div>
+
+        <div class="question-card">🎓 Admission Details</div>
+
+        <div class="question-card">📝 Exam Information</div>
+
+        <div class="question-card">💼 Placement Details</div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    Made with 💙 for Every Student | Campus Buddy © 2026
+</footer>
+
+</body>
+</html>
